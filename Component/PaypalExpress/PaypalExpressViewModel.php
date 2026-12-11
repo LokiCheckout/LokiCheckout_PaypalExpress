@@ -32,8 +32,6 @@ class PaypalExpressViewModel extends ComponentViewModel
         return [
             ...parent::getJsData(),
             'formKey' => $this->formKey->getFormKey(),
-            'quoteId' => $this->checkoutState->getMaskedQuoteId(),
-            'customerId' => (int)$this->checkoutState->getCustomerSession()->getId(),
         ];
     }
 }

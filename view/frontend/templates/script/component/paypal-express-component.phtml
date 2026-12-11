@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** @version 1.1.0 */
+/** @version 1.2.0 */
 
 use Magento\Framework\Escaper;
 use Magento\Framework\View\Element\Template;
@@ -21,8 +21,6 @@ $buttonStyle = $block->getButtonStyle();
     document.addEventListener('alpine:init', () => {
         Alpine.data('LokiCheckoutPaypalExpress', () => ({
                 ...LokiCheckoutComponentType,
-                quoteId: 0,
-                customerId: 0,
                 formKey: '',
                 initButtons() {
                     const buttonStyle = JSON.parse('<?= $escaper->escapeHtml(json_encode($buttonStyle)) ?>');
@@ -35,8 +33,6 @@ $buttonStyle = $block->getButtonStyle();
                                     "Content-Type": "application/x-www-form-urlencoded",
                                 },
                                 body: new URLSearchParams({
-                                    quote_id: this.quoteId,
-                                    customer_id: this.customerId || '',
                                     form_key: this.formKey,
                                     button: true // @todo: Always true?
                                 }),
