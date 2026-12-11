@@ -10,24 +10,25 @@ use Loki\Components\Factory\ViewModelFactory;
 /** @var Template $block */
 /** @var Escaper $escaper */
 /** @var ViewModelFactory $viewModelFactory */
-
-$tokenUrl = $block->getUrl('paypal/express/getTokenData');
-$authorizeUrl = $block->getUrl('paypal/express/onAuthorization');
-$cancelUrl = $block->getUrl('paypal/express/cancel');
-
-$buttonStyle = $block->getButtonStyle();
 ?>
 <script>
     document.addEventListener('alpine:init', () => {
         Alpine.data('LokiCheckoutPaypalExpress', () => ({
                 ...LokiCheckoutComponentType,
                 formKey: '',
+                tokenUrl: '',
+                authorizeUrl: '',
+                cancelUrl: '',
+                buttonStyle: {},
                 initButtons() {
-                    const buttonStyle = JSON.parse('<?= $escaper->escapeHtml(json_encode($buttonStyle)) ?>');
+                    if (!window.paypal || !window.paypal.Buttons) {
+                        return;
+                    }
+
                     window.paypal.Buttons({
-                        style: buttonStyle,
+                        style: this.buttonStyle,
                         createOrder: async () => {
-                            const response = await fetch("<?= $escaper->escapeHtml($tokenUrl) ?>", {
+                            const response = await fetch(this.tokenUrl, {
                                 method: "POST",
                                 headers: {
                                     "Content-Type": "application/x-www-form-urlencoded",
@@ -48,7 +49,7 @@ $buttonStyle = $block->getButtonStyle();
                             return responseData.token;
                         },
                         onApprove: async (data) => {
-                            const response = await fetch("<?= $escaper->escapeHtml($authorizeUrl) ?>", {
+                            const response = await fetch(this.authorizeUrl, {
                                 method: "POST",
                                 headers: {
                                     "Content-Type": "application/x-www-form-urlencoded",
@@ -74,8 +75,8 @@ $buttonStyle = $block->getButtonStyle();
 
                             return true;
                         },
-                        async onCancel() {
-                            window.location.assign("<?= $escaper->escapeHtml($cancelUrl) ?>");
+                        onCancel: async () => {
+                            window.location.assign(this.cancelUrl);
                         },
                         onInit: () => {
                             this.valid = false;
