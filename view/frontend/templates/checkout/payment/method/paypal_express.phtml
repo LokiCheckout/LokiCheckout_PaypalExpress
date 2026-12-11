@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** @version 1.1.0 */
+/** @version 1.2.0 */
 
 use LokiCheckout\PaypalExpress\Component\PaypalExpress\PaypalExpressViewModel;
 use Magento\Framework\Escaper;
@@ -15,7 +15,7 @@ use Loki\CssUtils\Util\CssClass;
 /** @var PaypalExpressViewModel $viewModel */
 /** @var ViewModelFactory $viewModelFactory */
 ?>
-<div class="<?= /* @noEscape */ $css('') ?>">
+<div class="<?= $escaper->escapeHtml($css('')) ?>">
     <div x-ref="buttons"></div>
 
     <div
