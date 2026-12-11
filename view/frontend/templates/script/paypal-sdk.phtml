@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** @version 1.1.0 */
+/** @version 1.2.0 */
 
 use LokiCheckout\PaypalExpress\ViewModel\PaypalSdk;
 use Magento\Framework\Escaper;
@@ -14,5 +14,8 @@ use Loki\Components\Factory\ViewModelFactory;
 /** @var PaypalSdk $paypalSdk */
 
 $paypalSdk = $viewModelFactory->create(PaypalSdk::class);
+if (false === $paypalSdk->isEnabled()) {
+    return;
+}
 ?>
-<script src="<?= /* @noEscape */ $paypalSdk->getSdkUrl() ?>"></script>
+<script src="<?= $escaper->escapeUrl($paypalSdk->getSdkUrl()) ?>"></script>
