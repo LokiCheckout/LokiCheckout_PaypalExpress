@@ -25,7 +25,7 @@ class PaypalSdk implements ArgumentInterface
 
         $clientIdPath = (int)$config->getValue('sandbox_flag') ? 'sandbox_client_id' : 'client_id';
 
-        return '' !== trim((string)$config->getValue($clientIdPath));
+        return '' !== trim((string)$config->getValue($clientIdPath), " \n\r\t\v\0");
     }
 
     public function getSdkUrl(): string
