@@ -15,14 +15,4 @@
             </argument>
         </arguments>
     </type>
-
-    <!--
-    <type name="LokiCheckout\Core\Payment\Redirect\RedirectResolverListing">
-        <arguments>
-            <argument name="redirectResolvers" xsi:type="array">
-                <item name="paypal_express" xsi:type="object">LokiCheckout\PaypalExpress\Payment\Redirect\RedirectResolver</item>
-            </argument>
-        </arguments>
-    </type>
-    -->
 </config>

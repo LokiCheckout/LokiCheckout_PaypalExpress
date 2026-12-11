@@ -11,7 +11,7 @@
 
 ## Express Checkout (`paypal_express`, in-context)
 - The smart buttons are rendered by the Loki component `loki-checkout.payment.methods.paypal_express.form`.
-- `Payment\Redirect\RedirectResolver` returns core `paypal/express/review` only for `paypal_express`; for all other methods it returns `false`. It is **not registered** in `RedirectResolverListing` (commented out in `etc/frontend/di.xml`), so it is not used: the smart buttons post to core `paypal/express/onAuthorization`, which returns the `redirectUrl` (review or success page) that the Alpine component follows. The classic `paypal_express` redirect (without in-context) is handled by `LokiCheckout_Paypal` (`ExpressRedirectTask`).
+- There is no redirect resolver: the smart buttons post to core `paypal/express/onAuthorization`, which returns the `redirectUrl` (review or success page) that the Alpine component follows. The classic `paypal_express` redirect (without in-context) is handled by `LokiCheckout_Paypal` (`ExpressRedirectTask`).
 
 ## Express Checkout Payflow Edition (`payflow_express`, `payflow_express_bml`)
 - Magento only offers `payflow_express` when `paypal_express` is not available (`Magento\Paypal\Model\PayflowExpress::isAvailable()`), and it requires Payflow Pro, Payflow Link or Payments Advanced to be active (`Magento\Paypal\Model\Config::isMethodAvailable()`); `payflow_express_bml` additionally requires `payflow_express` to be active.
