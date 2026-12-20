@@ -8,6 +8,12 @@
         </arguments>
     </type>
 
+    <type name="LokiCheckout\PaypalExpress\Model\PendingCheckoutStorage">
+        <arguments>
+            <argument name="checkoutSession" xsi:type="object">Magento\Checkout\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+
     <type name="LokiCheckout\Core\Step\FinalStep\TaskListing">
         <arguments>
             <argument name="tasks" xsi:type="array">

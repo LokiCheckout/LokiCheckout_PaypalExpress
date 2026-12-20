@@ -4,6 +4,7 @@ namespace LokiCheckout\PaypalExpress\Step\FinalStep\Task;
 
 use Loki\Components\Exception\RedirectException;
 use LokiCheckout\Core\Step\FinalStep\Task\TaskInterface;
+use LokiCheckout\PaypalExpress\Model\PendingCheckoutStorage;
 use Magento\Framework\UrlInterface;
 use Magento\Paypal\Model\Config;
 use Magento\Quote\Api\CartRepositoryInterface;
@@ -19,6 +20,7 @@ class PayflowExpressRedirectTask implements TaskInterface
     public function __construct(
         private readonly CartRepositoryInterface $cartRepository,
         private readonly UrlInterface $url,
+        private readonly PendingCheckoutStorage $pendingCheckoutStorage,
     ) {
     }
 
@@ -33,6 +35,7 @@ class PayflowExpressRedirectTask implements TaskInterface
         }
 
         $this->cartRepository->save($quote);
+        $this->pendingCheckoutStorage->set((int)$quote->getId());
 
         $redirectUrl = $this->url->getUrl(self::START_ROUTES[$paymentMethodCode], ['_secure' => true]);
         throw (new RedirectException())->setUrl($redirectUrl);

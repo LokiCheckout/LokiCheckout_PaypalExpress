@@ -15,4 +15,38 @@
             </argument>
         </arguments>
     </type>
+
+    <type name="Magento\Paypal\Model\PayflowExpress\Checkout">
+        <plugin name="LokiCheckout_PaypalExpress::runCheckoutTasks" type="LokiCheckout\PaypalExpress\Plugin\RunCheckoutTasksPlugin"/>
+    </type>
+
+    <type name="LokiCheckout\PaypalExpress\Plugin\RunCheckoutTasksPlugin">
+        <arguments>
+            <argument name="taskListing" xsi:type="object">LokiCheckout\Core\Step\FinalStep\TaskListing\Proxy</argument>
+            <argument name="checkoutSession" xsi:type="object">Magento\Checkout\Model\Session\Proxy</argument>
+            <argument name="replayedTasks" xsi:type="array">
+                <item name="newsletter" xsi:type="string">newsletter</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Paypal\Controller\Payflowexpress\Cancel">
+        <plugin name="LokiCheckout_PaypalExpress::returnToCheckoutAfterCancel" type="LokiCheckout\PaypalExpress\Plugin\ReturnToCheckoutAfterCancelPlugin"/>
+    </type>
+
+    <type name="LokiCheckout\PaypalExpress\Plugin\ReturnToCheckoutAfterCancelPlugin">
+        <arguments>
+            <argument name="checkoutSession" xsi:type="object">Magento\Checkout\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Paypal\Controller\Payflowexpress\Start">
+        <plugin name="LokiCheckout_PaypalExpress::returnToCheckoutAfterFailedStart" type="LokiCheckout\PaypalExpress\Plugin\ReturnToCheckoutAfterFailedStartPlugin"/>
+    </type>
+
+    <type name="LokiCheckout\PaypalExpress\Plugin\ReturnToCheckoutAfterFailedStartPlugin">
+        <arguments>
+            <argument name="checkoutSession" xsi:type="object">Magento\Checkout\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
 </config>
