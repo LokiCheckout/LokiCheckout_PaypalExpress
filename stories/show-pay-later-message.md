@@ -24,4 +24,4 @@ status: complete
 **When** the totals change because I select another shipping method or apply a coupon code  
 **Then** the message is refreshed with the new total, without re-rendering the PayPal buttons.
 
-*Tests: component targets in `etc/loki_components.xml`; `Test/Playwright/paypal-express-buttons-test.spec.ts` covers the initial amount only.*
+*Tests: `Test/Playwright/paypal-express-buttons-test.spec.ts` (refresh the pay later message when the shipping method changes). The coupon code is wired through the same component targets but has no separate test.*
