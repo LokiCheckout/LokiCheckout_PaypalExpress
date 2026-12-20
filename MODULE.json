@@ -4,6 +4,7 @@
         "LokiCheckout_Core",
         "Loki_Components",
         "Loki_CssUtils",
+        "Magento_Checkout",
         "Magento_Paypal",
         "Magento_Quote",
         "Magento_Store"
