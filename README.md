@@ -32,9 +32,11 @@ The PayPal Review page is currently not styled under Hyva. Enable the module `Hy
 
 The PayPal Express Checkout Payflow Edition (`payflow_express`) and its PayPal Credit variant (`payflow_express_bml`) are supported as well: when the order is submitted, the shopper is redirected to PayPal and the order is placed by the core PayPal controllers after returning. See [PSP.md](PSP.md) for details.
 
-Limitations of the Payflow Edition:
-- When the shopper cancels at PayPal or PayPal rejects the request, the core PayPal controllers return the shopper to the shopping cart (not to the Loki Checkout).
-- The order is placed outside of the Loki Checkout, so `afterPlaceOrder()` tasks of other modules (like the newsletter subscription) are not run for these orders.
+When the shopper cancels at PayPal, or PayPal can not be started, the shopper returns to the Loki Checkout instead of the shopping cart. After the order is placed, the `newsletter` task and other `afterPlaceOrder()` tasks of the checkout are run.
+
+PayPal Express Checkout with the in-context checkout (`payment/paypal_express/in_context`) renders the PayPal smart buttons in the payment method and in the "Pay faster with" block at the top of the checkout. The PayPal pay later message below the buttons is refreshed when the totals change. Shoppers who cancel at PayPal stay in the checkout.
+
+User stories are documented in the folder `stories/`.
 
 ## Current status
 
