@@ -49,13 +49,17 @@
         "Yireo_CspUtilities"
     ],
     "components": [
-        "loki-checkout.payment.methods.paypal_express.form"
+        "loki-checkout-paypal-express.fast-checkout.button",
+        "loki-checkout.payment.methods.paypal_express.additional",
+        "loki-checkout.payment.methods.paypal_express.form",
+        "loki-checkout.shipping.methods",
+        "loki-checkout.sidebar.coupon_code"
     ],
     "config": [],
     "tests": {
-        "unit": 7,
-        "integration": 3,
-        "functional": 1
+        "unit": 25,
+        "integration": 6,
+        "functional": 13
     },
     "phpcs_severity": "6",
     "phpstan_level": "8",
