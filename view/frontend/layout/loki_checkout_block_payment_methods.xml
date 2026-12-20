@@ -18,6 +18,10 @@
             </arguments>
         </block>
 
+        <block
+            name="loki-checkout.payment.methods.paypal_express.additional"
+            template="LokiCheckout_PaypalExpress::checkout/payment/method/paypal_express_message.phtml"/>
+
         <referenceBlock name="loki.script.component">
             <block name="loki-checkout-paypal-express.script.components.paypal_express" template="LokiCheckout_PaypalExpress::script/component/paypal-express-component.phtml"/>
         </referenceBlock>

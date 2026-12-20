@@ -4,4 +4,22 @@
         name="loki-checkout.payment.methods.paypal_express.form"
         viewModel="LokiCheckout\PaypalExpress\Component\PaypalExpress\PaypalExpressViewModel"
     />
+
+    <component
+        name="loki-checkout.payment.methods.paypal_express.additional"
+        viewModel="LokiCheckout\PaypalExpress\Component\PaypalExpress\PaypalMessageViewModel"
+    />
+
+    <component
+        name="loki-checkout-paypal-express.fast-checkout.button"
+        viewModel="LokiCheckout\PaypalExpress\Component\PaypalExpress\PaypalExpressViewModel"
+    />
+
+    <component name="loki-checkout.shipping.methods">
+        <target name="loki-checkout.payment.methods.paypal_express.additional"/>
+    </component>
+
+    <component name="loki-checkout.sidebar.coupon_code">
+        <target name="loki-checkout.payment.methods.paypal_express.additional"/>
+    </component>
 </components>

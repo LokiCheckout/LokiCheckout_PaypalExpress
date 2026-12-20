@@ -5,7 +5,6 @@ namespace LokiCheckout\PaypalExpress\Test\Unit\Component\PaypalExpress;
 use Loki\Components\Component\ComponentInterface;
 use Loki\Components\Messages\LocalMessageRegistry;
 use Loki\Components\Util\JsPropertyResolver;
-use LokiCheckout\Core\ViewModel\CheckoutState;
 use LokiCheckout\PaypalExpress\Component\PaypalExpress\PaypalExpressViewModel;
 use Magento\Framework\Data\Form\FormKey;
 use Magento\Framework\UrlInterface;
@@ -23,6 +22,7 @@ class PaypalExpressViewModelTest extends TestCase
         $this->assertSame('https://example.test/paypal/express/onAuthorization', $jsData['authorizeUrl']);
         $this->assertSame('https://example.test/paypal/express/cancel', $jsData['cancelUrl']);
         $this->assertSame(['color' => 'gold'], $jsData['buttonStyle']);
+        $this->assertNotSame('', $jsData['errorMessage']);
         $this->assertArrayNotHasKey('quoteId', $jsData);
         $this->assertArrayNotHasKey('customerId', $jsData);
     }
@@ -60,7 +60,7 @@ class PaypalExpressViewModelTest extends TestCase
             ->getMock();
         $block->setData('js_data', $blockJsData);
 
-        $viewModel = new PaypalExpressViewModel($this->createStub(CheckoutState::class), $formKey, $url);
+        $viewModel = new PaypalExpressViewModel($formKey, $url);
         $viewModel->setComponent($component);
         $viewModel->setBlock($block);
 

@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+
+/** @version 1.0.0 */
+
+use LokiCheckout\PaypalExpress\ViewModel\FastCheckout;
+use Loki\Components\Factory\ViewModelFactory;
+use Loki\CssUtils\Util\CssClass;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var CssClass $css */
+/** @var ViewModelFactory $viewModelFactory */
+/** @var FastCheckout $fastCheckout */
+
+$fastCheckout = $viewModelFactory->create(FastCheckout::class);
+if (false === $fastCheckout->isEnabled()) {
+    return;
+}
+?>
+<div class="<?= $escaper->escapeHtml($css('min-w-48')) ?>" data-testid="paypal-express-fast-checkout">
+    <div x-ref="buttons"></div>
+</div>

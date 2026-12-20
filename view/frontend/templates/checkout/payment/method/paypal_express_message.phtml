@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+
+/** @version 1.0.0 */
+
+use LokiCheckout\PaypalExpress\Component\PaypalExpress\PaypalMessageViewModel;
+use Loki\CssUtils\Util\CssClass;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var CssClass $css */
+/** @var PaypalMessageViewModel $viewModel */
+?>
+<div class="<?= $escaper->escapeHtml($css('')) ?>">
+    <div
+        data-pp-message
+        data-pp-style-layout="text"
+        data-pp-style-logo-type="inline"
+        data-pp-style-text-color="black"
+        data-pp-style-text-size="12"
+        data-pp-amount="<?= $escaper->escapeHtml($viewModel->getAmount()) ?>"
+        data-pp-placement="payment">
+    </div>
+</div>

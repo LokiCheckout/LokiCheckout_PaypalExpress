@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** @version 1.2.0 */
+/** @version 1.3.0 */
 
 use Magento\Framework\Escaper;
 use Magento\Framework\View\Element\Template;
@@ -19,6 +19,8 @@ use Loki\Components\Factory\ViewModelFactory;
                 tokenUrl: '',
                 authorizeUrl: '',
                 cancelUrl: '',
+                errorMessage: '',
+                blockPlaceOrder: true,
                 buttonStyle: {},
                 initButtons() {
                     if (!window.paypal || !window.paypal.Buttons) {
@@ -28,58 +30,75 @@ use Loki\Components\Factory\ViewModelFactory;
                     window.paypal.Buttons({
                         style: this.buttonStyle,
                         createOrder: async () => {
-                            const response = await fetch(this.tokenUrl, {
-                                method: "POST",
-                                headers: {
-                                    "Content-Type": "application/x-www-form-urlencoded",
-                                },
-                                body: new URLSearchParams({
-                                    form_key: this.formKey,
-                                    button: true // @todo: Always true?
-                                }),
-                            });
+                            try {
+                                const response = await fetch(this.tokenUrl, {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/x-www-form-urlencoded",
+                                    },
+                                    body: new URLSearchParams({
+                                        form_key: this.formKey,
+                                        button: true // @todo: Always true?
+                                    }),
+                                });
 
-                            const responseData = await response.json();
-                            if (responseData.error_message) {
-                                this.addGlobalError(responseData.error_message);
+                                const responseData = await response.json();
+                                if (responseData.error_message) {
+                                    this.addGlobalError(responseData.error_message);
+
+                                    return false;
+                                }
+
+                                return responseData.token;
+                            } catch (error) {
+                                this.addGlobalError(this.errorMessage);
 
                                 return false;
                             }
-
-                            return responseData.token;
                         },
                         onApprove: async (data) => {
-                            const response = await fetch(this.authorizeUrl, {
-                                method: "POST",
-                                headers: {
-                                    "Content-Type": "application/x-www-form-urlencoded",
-                                },
-                                body: new URLSearchParams({
-                                    paymentToken: data.orderID,
-                                    payerId: data.payerID,
-                                    paypalFundingSource: data.fundingSource, // @todo: paypal
-                                    form_key: this.formKey,
-                                }),
-                            });
+                            try {
+                                const response = await fetch(this.authorizeUrl, {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/x-www-form-urlencoded",
+                                    },
+                                    body: new URLSearchParams({
+                                        paymentToken: data.orderID,
+                                        payerId: data.payerID,
+                                        paypalFundingSource: data.fundingSource, // @todo: paypal
+                                        form_key: this.formKey,
+                                    }),
+                                });
 
-                            const responseData = await response.json();
-                            if (responseData.error_message) {
-                                this.addGlobalError(responseData.error_message);
+                                const responseData = await response.json();
+                                if (responseData.error_message) {
+                                    this.addGlobalError(responseData.error_message);
+
+                                    return false;
+                                }
+
+                                if (responseData.redirectUrl) {
+                                    window.location.assign(responseData.redirectUrl);
+                                }
+
+                                return true;
+                            } catch (error) {
+                                this.addGlobalError(this.errorMessage);
 
                                 return false;
                             }
-
-                            if (responseData.redirectUrl) {
-                                window.location.assign(responseData.redirectUrl);
-                            }
-
-                            return true;
                         },
                         onCancel: async () => {
-                            window.location.assign(this.cancelUrl);
+                            await fetch(this.cancelUrl, {redirect: 'manual'}).catch(() => null);
+                        },
+                        onError: () => {
+                            this.addGlobalError(this.errorMessage);
                         },
                         onInit: () => {
-                            this.valid = false;
+                            if (this.blockPlaceOrder) {
+                                this.valid = false;
+                            }
                         }
                     }).render(this.$refs.buttons);
                 }
